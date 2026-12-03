@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101611">
+  <meta name="description" content="Review your Chess.com games with a real chess board, move navigation, and Stockfish analysis.">
+  <title>Queen's Gambit — Game Review</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Queen's Gambit home"><span class="brand-mark">♞</span><span>queen's<span class="brand-light">gambit</span></span></a>
+    <div class="topbar-note"><span class="live-dot"></span> YOUR PERSONAL GAME ANALYSIS</div>
+    <a class="about-link" href="#how-it-works">How it works <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="page-shell">
+    <section class="intro">
+      <div class="eyebrow">PLAY IT BACK. LEARN SOMETHING NEW.</div>
+      <h1>Your games, <span>under the microscope.</span></h1>
+      <p>Find a Chess.com game, replay every move, and see what the engine thinks.</p>
+      <form class="search-form" id="username-form">
+        <label class="input-wrap"><span class="input-prefix">chess.com /</span><input id="username" type="text" autocomplete="off" spellcheck="false" placeholder="your-username" aria-label="Chess.com username" required maxlength="30"><button class="clear-input" id="clear-username" type="button" aria-label="Clear username" hidden>×</button></label>
+        <button class="primary-button" type="submit" id="search-button"><span>Find my games</span><span class="button-arrow">→</span></button>
+      </form>
+      <div class="search-hint" id="search-hint">Public Chess.com games only. No account connection needed.</div>
+      <div class="error-banner" id="search-error" role="alert" hidden></div>
+    </section>
+
+    <section class="workspace" aria-label="Game review">
+      <aside class="history-panel panel">
+        <div class="panel-heading"><div><div class="section-kicker">YOUR ARCHIVE</div><h2>Game history</h2></div><span class="count-pill" id="game-count">—</span></div>
+        <div class="history-tools"><label class="filter-wrap"><span aria-hidden="true">⌕</span><input type="search" id="game-filter" placeholder="Filter games" aria-label="Filter games"></label><select id="result-filter" aria-label="Filter by result"><option value="all">All results</option><option value="win">Wins</option><option value="loss">Losses</option><option value="draw">Draws</option></select></div>
+        <div class="history-status" id="history-status"><div class="empty-icon">♙</div><strong>Your next great lesson starts here.</strong><span>Search your Chess.com username to load public games.</span></div>
+        <div class="game-list" id="game-list" aria-live="polite"></div>
+        <button class="load-more" id="load-more" type="button" hidden>Load older games <span>↓</span></button>
+      </aside>
+
+      <section class="review-panel" aria-label="Chess board and analysis">
+        <div class="game-heading panel" id="game-heading"><div class="player-pair"><span class="player-avatar white-avatar">♔</span><div><strong id="white-name">White</strong><span id="white-rating">—</span></div><span class="versus">vs</span><span class="player-avatar black-avatar">♚</span><div><strong id="black-name">Black</strong><span id="black-rating">—</span></div></div><div class="game-meta"><span class="result-chip" id="game-result">—</span><span id="game-date">Select a game to begin</span></div></div>
+        <div class="board-card panel">
+          <div class="board-topline"><span id="opening-name">GAME REVIEW</span><span class="board-status"><span class="status-dot"></span><span id="turn-status">Waiting for a game</span></span></div>
+          <div class="board-stage">
+            <div class="eval-rail" aria-label="White evaluation"><div class="eval-dark"></div><div class="eval-white" id="eval-fill"></div><span class="eval-value" id="eval-value">—</span></div>
+            <div class="board-wrap"><div class="rank-labels" id="rank-labels"><i>8</i><i>7</i><i>6</i><i>5</i><i>4</i><i>3</i><i>2</i><i>1</i></div><div class="chessboard" id="chessboard" role="grid" aria-label="Chess board"></div><div class="file-labels" id="file-labels"><i>a</i><i>b</i><i>c</i><i>d</i><i>e</i><i>f</i><i>g</i><i>h</i></div></div>
+          </div>
+          <div class="board-footer"><span><i class="legend-square"></i> White to move</span><span id="fen-note">Positions rebuilt from legal moves</span></div>
+          <div class="nav-controls" aria-label="Move navigation"><button class="nav-button" id="first-move" title="First position (Home)" aria-label="First position">|‹</button><button class="nav-button" id="prev-move" title="Previous move (Left arrow)" aria-label="Previous move">‹</button><span class="move-counter" id="move-counter">— / —</span><button class="nav-button" id="next-move" title="Next move (Right arrow)" aria-label="Next move">›</button><button class="nav-button" id="last-move" title="Last position (End)" aria-label="Last position">›|</button></div>
+        </div>
+      </section>
+
+      <aside class="analysis-panel panel">
+        <div class="analysis-tabs"><button class="tab active" type="button">Moves</button><span class="tab-divider"></span><button class="tab" type="button" id="analysis-tab">Analysis</button></div>
+        <div class="moves-head"><span>MOVE</span><span>WHITE</span><span>BLACK</span></div>
+        <div class="move-list" id="move-list"><div class="moves-empty"><span>♘</span><strong>Move list will appear here</strong><small>Pick a game from your history to start reviewing.</small></div></div>
+        <div class="engine-card"><div class="engine-title"><span class="engine-icon">ϟ</span><div><strong>Stockfish</strong><small id="engine-status">Ready when you are</small></div><label class="switch" title="Toggle engine suggestion arrows"><input id="arrows-toggle" type="checkbox" checked><span class="slider"></span></label></div><div class="engine-eval-row"><span>Evaluation</span><strong id="engine-eval">—</strong></div><div class="pv-line"><span class="pv-label">BEST LINE</span><span id="best-line">Waiting for a position</span></div><div class="depth-row"><label for="depth-select">Search depth</label><select id="depth-select"><option value="10">10 ply</option><option value="14" selected>14 ply</option><option value="18">18 ply</option></select></div><div class="engine-disclaimer" id="engine-disclaimer">Engine analysis runs privately in your browser.</div></div>
+      </aside>
+    </section>
+
+    <section class="summary panel" id="summary-panel"><div class="summary-top"><div><div class="section-kicker">THE BIG PICTURE</div><h2>Game summary</h2></div><span class="summary-state" id="summary-state">Select a game to analyze</span></div><div class="summary-placeholder" id="summary-placeholder">Your move-by-move insights and game stats will show up here once you choose a game.</div><div class="summary-content" id="summary-content" hidden></div></section>
+    <section class="how-it-works" id="how-it-works"><div class="section-kicker">MADE FOR THE LOVE OF THE GAME</div><p>Games and player profiles are retrieved from Chess.com's public API. Board positions use legal chess rules; engine scores and suggested moves are supplied by Stockfish when it loads successfully. Your games stay yours — no sign-in, no uploads.</p></section>
+    <footer><span>♞ &nbsp; queen's gambit</span><span>Independent chess review · Not affiliated with Chess.com</span></footer>
+  </main>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
